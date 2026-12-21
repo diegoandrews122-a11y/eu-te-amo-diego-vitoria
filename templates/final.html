@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Uma surpresa — Diego & Vitória{% endblock %}
+{% block content %}
+<section class="final-page">
+  <div class="final-card">
+    <div class="final-stars">✦　♡　✦</div>
+    <span class="eyebrow">só mais uma coisinha</span>
+    <h1>Para você,<br><em>minha Princesinha.</em></h1>
+    <p>Obrigado por fazer parte dos meus dias e por todas as lembranças que a gente já criou. Ainda quero viver muita coisa ao seu lado.</p>
+    <div class="letter-area">
+      <label for="letter-text">Sua declaração</label>
+      <textarea id="letter-text" placeholder="Diego, escreva aqui sua declaração para a Vitória..."></textarea>
+      <button class="button button-primary" id="save-letter">Guardar minha mensagem ♡</button>
+      <small id="save-status">A mensagem fica salva neste navegador.</small>
+    </div>
+    <div class="final-hearts">♥ <span>♥</span> ♥</div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/final.js') }}"></script>{% endblock %}

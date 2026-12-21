@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Nossas fotos — Diego & Vitória{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <span class="eyebrow">nosso álbum</span><h1>Pequenos momentos,<br><em>grandes lembranças.</em></h1>
+  <p>Deixei essas fotos aqui porque gosto de lembrar de cada pedacinho da nossa história.</p>
+</section>
+<section class="album-wrap">
+  <div class="album-book">
+    <div class="album-top"><span>Diego & Vitória</span><span id="page-count">01 / 10</span></div>
+    <div class="album-page">
+      <div class="album-image-wrap"><img id="album-image" src="{{ url_for('static', filename='images/' + photos[0].file) }}" alt="Foto de Diego e Vitória"></div>
+      <div class="album-caption"><span class="tiny-heart">♥</span><p id="album-caption">{{ photos[0].caption }}</p></div>
+    </div>
+    <div class="album-controls"><button class="round-button" id="prev-photo" aria-label="Foto anterior">←</button><div class="page-dots" id="page-dots"></div><button class="round-button" id="next-photo" aria-label="Próxima foto">→</button></div>
+  </div>
+  <p class="album-hint">Use as setas para passear pelas lembranças.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+window.ALBUM_PHOTOS = {{ photos|tojson }};
+window.STATIC_IMAGE_ROOT = "{{ url_for('static', filename='images/') }}";
+</script>
+<script src="{{ url_for('static', filename='js/album.js') }}"></script>
+{% endblock %}
